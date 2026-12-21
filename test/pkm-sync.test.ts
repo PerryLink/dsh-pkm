@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { PkmSyncService } from '../src/core.ts'
-import { apply } from '../src/index.ts'
+import { PkmSyncService } from '../lib/core.js'
+import { apply } from '../lib/index.js'
 
 test('optimistic lock writes .conflict.md instead of blindly overwriting on stale sha256', async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'dsh-pkm-vault-'))
@@ -42,11 +42,11 @@ test('path traversal outside vault root is blocked', async (t) => {
 
 test('readOnly hides write tools and blocks pkm_apply_patch in tools/pre-execute', async () => {
   const registered: Array<{ name: string }> = []
-  let hook: ((p: { toolName?: string }) => void) | undefined
+  let hook: ((exec: { name: string; arguments?: unknown }, next: () => Promise<{ kind: 'allow' }>) => unknown) | undefined
   await apply({
     tools: { register: (t: { name: string }) => registered.push(t) },
-    on: (ev: string, fn: (p: { toolName?: string }) => void) => { if (ev === 'tools/pre-execute') hook = fn },
+    on: (ev: string, fn: (...args: any[]) => unknown) => { if (ev === 'tools/pre-execute') hook = fn as typeof hook },
   } as never)
   assert.equal(registered.length, 4)
-  assert.throws(() => hook?.({ toolName: 'pkm_apply_patch' }), /E_PKM_PREEXEC_BLOCKED/)
+  await assert.rejects(async () => await hook?.({ name: 'pkm_apply_patch', arguments: {} }, async () => ({ kind: 'allow' as const })), /E_PKM_PREEXEC_BLOCKED/)
 })
