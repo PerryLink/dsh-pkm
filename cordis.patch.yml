@@ -1,0 +1,8 @@
+- insert:
+    - id: perrylink-pkm-sync
+      name: 'dsh-pkm'
+      config:
+        enabled: true
+        readOnly: true
+        requireOptimisticLock: true
+        maxSummaryBytes: 8192

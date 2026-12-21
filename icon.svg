@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="PerryLink PKM Sync">
+  <rect width="128" height="128" rx="28" fill="#0b1020"/>
+  <rect x="10" y="10" width="108" height="108" rx="22" fill="#141b30" stroke="#c084fc" stroke-width="3"/>
+  <circle cx="40" cy="44" r="10" fill="#1e293b" stroke="#e9d5ff" stroke-width="3"/>
+  <circle cx="88" cy="44" r="10" fill="#1e293b" stroke="#e9d5ff" stroke-width="3"/>
+  <circle cx="64" cy="86" r="12" fill="#1e293b" stroke="#c084fc" stroke-width="3"/>
+  <path d="M49 48l10 28M79 48L69 76M50 44h28" stroke="#c084fc" stroke-width="3"/>
+</svg>
