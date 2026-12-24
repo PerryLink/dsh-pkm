@@ -26,10 +26,7 @@ function defineTool<S extends ParameterSchemaSpec, R>(options: {
 }
 
 export const name = 'dsh-pkm'
-export const inject = {
-  required: ['tools'] as const,
-  optional: ['perrylinkSecret', 'approval'] as const,
-}
+export const inject = ['tools'] as const
 
 export interface PkmSyncContext extends Context {
   approval?: ApprovalGate
@@ -92,10 +89,10 @@ export function createTools(service: PkmSyncService, config: PkmSyncConfig, appr
     : [listVaults, searchNotes, readNote, previewPatch, applyPatch, syncBacklinks]
 }
 
-export async function apply(ctx: PkmSyncContext, rawConfig: Partial<PkmSyncConfig> = {}): Promise<PkmSyncService> {
+export async function apply(ctx: PkmSyncContext, rawConfig: Partial<PkmSyncConfig> = {}): Promise<void> {
   const config: PkmSyncConfig = { ...DEFAULT_PKM_SYNC_CONFIG, ...rawConfig }
   const service = new PkmSyncService(config)
-  if (!config.enabled) return service
+  if (!config.enabled) return
 
   ctx.on?.('tools/pre-execute', async (exec, next) => {
     if (exec.name && WRITE_TOOLS.has(exec.name) && config.readOnly) {
@@ -105,9 +102,8 @@ export async function apply(ctx: PkmSyncContext, rawConfig: Partial<PkmSyncConfi
   })
 
   const registerAll = () => {
-    for (const tool of createTools(service, config, ctx.approval)) ctx.tools.register(tool)
+    for (const tool of createTools(service, config, ctx.get('approval'))) ctx.tools.register(tool)
   }
   if (typeof ctx.effect === 'function') ctx.effect(() => { registerAll(); return () => {} })
   else registerAll()
-  return service
 }
