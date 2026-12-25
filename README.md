@@ -7,7 +7,7 @@ English | [简体中文](README-zh.md)
 **Multi-PKM vault bridge (Obsidian, SiYuan, Logseq, Notion) for DeepSeek Harness — optimistic-lock `sha256` + `mtimeMs` Unified Diff patching, `.conflict.md` branch safety, wikilink backlink sync, and `realpath` vault guards.**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 ## Overview
@@ -70,9 +70,9 @@ Configurable options are `enabled` (`true`), `readOnly` (`true`), `requireOptimi
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
-- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.5.0-0`
 - **Runtime dependencies**: None (zero dependencies)
 
 ## Extensions & Advanced Usage

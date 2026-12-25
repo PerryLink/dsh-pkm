@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的多笔记库（Obsidian / SiYuan / Logseq / Notion）乐观锁差异回写桥：支持 `sha256` + `mtimeMs` 并发校验、`.conflict.md` 冲突分支保护与 `realpath` 路径围栏。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 ## 简介
@@ -70,9 +70,9 @@ dsh plugin install dsh-pkm
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.5.0-0`
 - **运行时依赖**：无（零依赖）
 
 ## 扩展与进阶
