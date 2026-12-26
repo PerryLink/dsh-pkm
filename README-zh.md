@@ -12,14 +12,14 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行
 
 ## 简介
 
-`dsh-pkm`（Cordis Row ID：`perrylink-pkm-sync`）统一接入 Obsidian（Markdown + Frontmatter + `[[Wikilinks]]`）、SiYuan、Logseq 与 Notion 笔记库，坚决拒绝盲目整文件覆盖写。每次读取都会记录 `sha256` 与 `mtimeMs`，写入前必须先生成 Unified Diff 预览并通过乐观锁核验；若检测到外部并发修改，插件自动将变更写入 `.conflict.md` 冲突分支，保护个人知识库不被误覆盖。
+`dsh-pkm`统一接入 Obsidian（Markdown + Frontmatter + `[[Wikilinks]]`）、SiYuan、Logseq 与 Notion 笔记库，坚决拒绝盲目整文件覆盖写。每次读取都会记录 `sha256` 与 `mtimeMs`，写入前必须先生成 Unified Diff 预览并通过乐观锁核验；若检测到外部并发修改，插件自动将变更写入 `.conflict.md` 冲突分支，保护个人知识库不被误覆盖。
 
 ## 快速上手
 
 安装插件并在 Profile 中引入 `cordis.patch.yml`：
 
 ```bash
-dsh plugin install dsh-pkm
+dsh plugin --profile <name> add dsh-pkm
 ```
 
 ```yaml
@@ -33,7 +33,9 @@ dsh plugin install dsh-pkm
         maxSummaryBytes: 8192
 ```
 
-默认即可使用 4 个只读与预览工具（`pkm_list_vaults`、`pkm_search_notes`、`pkm_read_note`、`pkm_preview_patch`）；需要落盘回写或同步双链时再将 `readOnly` 设为 `false` 并走审批流程。
+默认即可使用 4 个只读与预览工具（`pkm_list_vaults`、`pkm_search_notes`、`pkm_read_note`、`pkm_preview_patch`，例如直接发送：“调用 `pkm_list_vaults` 并在笔记库中检索最近的会议纪要”）；需要落盘回写或同步双链时再将 `readOnly` 设为 `false` 并走审批流程。
+
+> **后端提示**：Obsidian、Logseq 与本地思源笔记库完全离线零凭据可用；接入 Notion 需先通过 `dsh-keyseam` 配置 API 凭据。
 
 ## 核心能力
 
@@ -72,7 +74,7 @@ dsh plugin install dsh-pkm
 
 - **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **对等依赖**：`@deepseek-ai/cordis ^4.2.1`、`@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **运行时依赖**：无（零依赖）
 
 ## 扩展与进阶

@@ -12,14 +12,14 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runt
 
 ## Overview
 
-`dsh-pkm` (Cordis Row ID: `perrylink-pkm-sync`) connects DeepSeek Harness to Obsidian (Markdown + Frontmatter + `[[Wikilinks]]`), SiYuan, Logseq, and Notion vaults without ever performing blind full-file overwrites. Every note read captures both `sha256` and `mtimeMs`, every write requires a Unified Diff preview (`pkm_preview_patch`) and optimistic-lock verification, and concurrent external edits are preserved safely by writing a `.conflict.md` branch instead of clobbering user notes.
+`dsh-pkm` connects DeepSeek Harness to Obsidian (Markdown + Frontmatter + `[[Wikilinks]]`), SiYuan, Logseq, and Notion vaults without ever performing blind full-file overwrites. Every note read captures both `sha256` and `mtimeMs`, every write requires a Unified Diff preview (`pkm_preview_patch`) and optimistic-lock verification, and concurrent external edits are preserved safely by writing a `.conflict.md` branch instead of clobbering user notes.
 
 ## Quick Start
 
 Install the plugin and add its profile patch (`cordis.patch.yml`):
 
 ```bash
-dsh plugin install dsh-pkm
+dsh plugin --profile <name> add dsh-pkm
 ```
 
 ```yaml
@@ -33,7 +33,9 @@ dsh plugin install dsh-pkm
         maxSummaryBytes: 8192
 ```
 
-Use `pkm_list_vaults`, `pkm_search_notes`, `pkm_read_note`, and `pkm_preview_patch` in default read-only mode; enable write mode (`readOnly: false`) when you want approval-gated patch application and backlink synchronization.
+Use `pkm_list_vaults`, `pkm_search_notes`, `pkm_read_note`, and `pkm_preview_patch` in default read-only mode (for example, ask in chat: *"Call `pkm_list_vaults` and search my vault for recent meeting notes"*); enable write mode (`readOnly: false`) when you want approval-gated patch application and backlink synchronization.
+
+> **Backend note**: Obsidian, Logseq, and local SiYuan vaults work offline with zero credentials; Notion sync requires configuring API credentials via `dsh-keyseam`.
 
 ## Core Capabilities
 
@@ -72,7 +74,7 @@ Configurable options are `enabled` (`true`), `readOnly` (`true`), `requireOptimi
 
 - **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
-- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0`
+- **Peer dependencies**: `@deepseek-ai/cordis ^4.2.1`, `@deepseek-ai/dsh-tools >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
 - **Runtime dependencies**: None (zero dependencies)
 
 ## Extensions & Advanced Usage

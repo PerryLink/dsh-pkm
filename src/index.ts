@@ -8,6 +8,7 @@ import {
 } from './contracts.js'
 import { PkmSyncService } from './core.js'
 import { clampSummary } from './guards.js'
+import { formatSetupHintText, toStructuredSetupHint, type SetupHintPayload } from './internal/setup-hint.js'
 
 export * from './contracts.js'
 export * from './core.js'
@@ -40,8 +41,26 @@ export function createTools(service: PkmSyncService, config: PkmSyncConfig, appr
     name: 'pkm_list_vaults',
     description: 'List configured Obsidian/SiYuan/Logseq/Notion vaults.',
     parameters: {},
-    output: { schema: { type: 'object', additionalProperties: true }, render: (_a, v: { vaults: unknown[] }) => text(`${v.vaults.length} vault(s).`) },
-    async execute() { return { vaults: service.listVaults() } },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_a, v: { vaults: unknown[]; setupHint?: SetupHintPayload }) =>
+        v.setupHint ? text(formatSetupHintText(v.setupHint)) : text(`${v.vaults.length} vault(s).`),
+    },
+    async execute() {
+      const vaults = service.listVaults()
+      if (vaults.length === 0) {
+        return {
+          vaults,
+          setupHint: toStructuredSetupHint({
+            code: 'E_PKM_NO_VAULTS',
+            summary: '尚未配置任何本地知识库目录（vaults 为空）',
+            nextAction: '在 dsh-pkm 配置的 vaults 数组中至少添加一个本地 Obsidian/SiYuan/Logseq 目录',
+            yamlSnippet: 'dsh-pkm:\n  readOnly: true\n  vaults:\n    - vaultId: main\n      backend: obsidian\n      rootPath: /path/to/vault',
+          }),
+        }
+      }
+      return { vaults }
+    },
   })
   const searchNotes = defineTool({
     name: 'pkm_search_notes',
@@ -96,7 +115,14 @@ export async function apply(ctx: PkmSyncContext, rawConfig: Partial<PkmSyncConfi
 
   ctx.on?.('tools/pre-execute', async (exec, next) => {
     if (exec.name && WRITE_TOOLS.has(exec.name) && config.readOnly) {
-      throw new PkmSyncError('E_PKM_PREEXEC_BLOCKED', `tools/pre-execute blocked ${exec.name} in readOnly mode`)
+      throw new PkmSyncError(
+        'E_PKM_PREEXEC_BLOCKED',
+        formatSetupHintText({
+          code: 'E_PKM_PREEXEC_BLOCKED',
+          summary: `tools/pre-execute blocked ${exec.name} in readOnly mode`,
+          nextAction: '如需写入笔记或同步反向链接，请在 dsh-pkm 配置中显式将 readOnly 设为 false 并配合 ctx.approval 审批',
+        }),
+      )
     }
     return next()
   })
