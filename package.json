@@ -1,6 +1,6 @@
 {
   "name": "dsh-pkm",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Multi-PKM vault bridge (Obsidian, SiYuan, Logseq, Notion) for DeepSeek Harness: optimistic-lock SHA-256 diff patching, .conflict.md branch safety, wikilink backlink sync, and realpath vault guards.",
   "type": "module",
   "main": "./lib/index.js",
