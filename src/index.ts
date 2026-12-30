@@ -9,6 +9,7 @@ import {
 import { PkmSyncService } from './core.js'
 import { clampSummary } from './guards.js'
 import { formatSetupHintText, toStructuredSetupHint, type SetupHintPayload } from './internal/setup-hint.js'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export * from './contracts.js'
 export * from './core.js'
@@ -218,8 +219,8 @@ export function createTools(service: PkmSyncService, config: PkmSyncConfig, appr
 }
 
 export async function apply(ctx: PkmSyncContext, rawConfig: Partial<PkmSyncConfig> = {}): Promise<void> {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const config: PkmSyncConfig = { ...DEFAULT_PKM_SYNC_CONFIG, ...rawConfig }
   const service = new PkmSyncService(config)
   if (!config.enabled) return
