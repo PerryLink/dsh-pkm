@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "多笔记库乐观锁差异回写",
-    "description": "覆盖 Obsidian/SiYuan/Logseq/Notion 的乐观锁差异回写与双向链接同步，冲突自动生成 .conflict.md 分支。"
+    "description": "覆盖 Obsidian/SiYuan/Logseq/Notion 的乐观锁差异回写与双向链接同步，冲突自动生成 .conflict.md 分支。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

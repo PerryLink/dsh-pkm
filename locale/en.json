@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "PKM Sync",
-    "description": "Optimistic-lock diff sync for Obsidian, SiYuan, Logseq, and Notion with .conflict.md safety."
+    "description": "Optimistic-lock diff sync for Obsidian, SiYuan, Logseq, and Notion with .conflict.md safety.",
+    "detail": "docs/MARKET-en.md"
   }
 }
